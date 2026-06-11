@@ -1,4 +1,4 @@
-# Pipeline ML Production — sklearn
+﻿# Pipeline ML Production — sklearn
 
 > **Pipeline robuste, reproductible et déployable avec prévention du data leakage**
 
@@ -114,9 +114,9 @@ RandomizedSearchCV. MLflow pour le tracking. FastAPI pour servir le modèle.
 
 ---
 
-## Auteur
+## Contributors
 
-**Emmanuel TSAGUE** — Data Scientist / Data Analyst
+**TSAGUE Emmanuel** — Data Scientist / Data Analyst
 Domaine : Machine Learning · MLOps · Production
 GitHub : [TSAGUE25](https://github.com/TSAGUE25)
 

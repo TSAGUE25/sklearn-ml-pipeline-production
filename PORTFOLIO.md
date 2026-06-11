@@ -1,14 +1,13 @@
 # CAS D'USAGE 9 — Pipeline sklearn Complet pour la Production
 ## Construire un pipeline ML robuste, reproductible et déployable
 
-> **Auteur :** Emmanuel TSAGUE — Data Scientist / Data Analyst  
+> **Auteur :** TSAGUE EMMANUEL — Data Scientist / Data Analyst  
 > **Domaine :** Machine Learning, MLOps, Production  
 > **Repository GitHub :** `sklearn-ml-pipeline-production`  
 > **Statut :** Portfolio — données simulées  
 > **Date :** Juin 2026
 
 ---
-
 ## 1. TITRE ET RÉSUMÉ EXÉCUTIF
 
 **"Pipeline sklearn de bout en bout : du preprocessing au déploiement — prévention du data leakage, validation croisée, sérialisation joblib"**
@@ -20,7 +19,6 @@ Un Data Scientist ne livre pas juste un modèle — il livre un système reprodu
 **Résultats simulés :** AUC = 0,88 en cross-validation, réduction de 23 % des erreurs vs modèle sans pipeline correct.
 
 ---
-
 ## 2. CONTEXTE MÉTIER
 
 > **Prédire si un client va souscrire à un produit d'épargne** sur la base de ses caractéristiques (âge, emploi, solde, contact historique). Problème de classification binaire classique.
@@ -35,7 +33,6 @@ Un Data Scientist ne livre pas juste un modèle — il livre un système reprodu
 | Déploiement complexe | `pipeline.predict(X_new)` suffit |
 
 ---
-
 ## 3. DATA LEAKAGE — LE PIÈGE PRINCIPAL
 
 > **Data Leakage (fuite de données) :** erreur où de l'information du test set "contamine" le training set, donnant des performances artificiellement optimistes. C'est l'erreur la plus commune et la plus coûteuse en ML.
@@ -71,7 +68,6 @@ pipeline.score(X_test, y_test)   # .predict() = applique sans recalculer
 ```
 
 ---
-
 ## 4. GÉNÉRATION DES DONNÉES SIMULÉES
 
 ```python
@@ -123,7 +119,6 @@ print(f"\nTrain : {len(X_train)} | Test : {len(X_test)}")
 ```
 
 ---
-
 ## 5. COLUMNTRANSFORMER — TRAITEMENT HÉTÉROGÈNE
 
 > **ColumnTransformer :** transformer sklearn qui applique différentes transformations à différentes colonnes en parallèle. Idéal pour les datasets mixtes (numériques + catégoriels).
@@ -186,7 +181,6 @@ print(preprocessor)
 ```
 
 ---
-
 ## 6. PIPELINE COMPLET AVEC MODÈLE
 
 ```python
@@ -217,7 +211,6 @@ print(f"Premières probabilités : {y_proba[:5]}")
 ```
 
 ---
-
 ## 7. GRIDSEARCHCV — OPTIMISATION DES HYPERPARAMÈTRES
 
 > **Hyperparamètres :** paramètres du modèle qu'on choisit AVANT l'entraînement (ex : nombre d'arbres, profondeur max). Ils ne sont pas appris par le modèle — on doit les choisir nous-mêmes.
@@ -261,7 +254,6 @@ print(f"AUC Test             : {roc_auc_score(y_test, grid_search.predict_proba(
 ```
 
 ---
-
 ## 8. ÉVALUATION COMPLÈTE
 
 ```python
@@ -309,7 +301,6 @@ plt.savefig("figures/pipeline_evaluation.png", dpi=150, bbox_inches="tight")
 ```
 
 ---
-
 ## 9. SÉRIALISATION — SAUVEGARDER ET CHARGER LE PIPELINE
 
 > **Sérialisation :** processus de conversion d'un objet Python (ici, le pipeline entraîné) en un fichier binaire pour le stocker ou le transférer. L'opération inverse est la désérialisation.
@@ -338,7 +329,7 @@ metadata = {
     "best_params":   grid_search.best_params_,
     "features":      list(X.columns),
     "target":        "souscription",
-    "note":          "Données simulées — portfolio Emmanuel TSAGUE"
+    "note":          "Données simulées — portfolio TSAGUE EMMANUEL"
 }
 with open("models/pipeline_metadata.json", "w") as f:
     json.dump(metadata, f, indent=2)
@@ -367,7 +358,6 @@ print(f"  Probabilité  : {probabilite:.1%}")
 ```
 
 ---
-
 ## 10. CROSS-VALIDATION MANUELLE POUR COMPARAISON DE MODÈLES
 
 ```python
@@ -413,7 +403,6 @@ print(df_resultats.to_string())
 ```
 
 ---
-
 ## 11. ARCHITECTURE GITHUB
 
 ```
@@ -439,72 +428,6 @@ sklearn-ml-pipeline-production/
 ```
 
 ---
-
-## 12. README GITHUB
-
-```markdown
-# Pipeline sklearn — Production Ready
-## Pipeline ML complet pour la prédiction de souscription bancaire
-
-> **Auteur :** Emmanuel TSAGUE | **Données :** simulées
-
-## Objectif
-Démontrer les meilleures pratiques de construction de pipelines ML :
-prévention du data leakage, ColumnTransformer, GridSearchCV, sérialisation.
-
-## Résultats (simulés)
-ROC-AUC = 0.88 | F1-Score = 0.74 | Prédiction production : pipeline.predict(X_new)
-
-## Concepts couverts
-Data Leakage · ColumnTransformer · OneHotEncoder · StandardScaler
-GridSearchCV · Cross-Validation · joblib · MLflow basics
-```
-
----
-
-## 13. VERSION CV
-
-> Pipeline sklearn de bout en bout pour classification bancaire : ColumnTransformer (StandardScaler, OneHotEncoder, OrdinalEncoder), Pipeline avec prévention du data leakage, optimisation par GridSearchCV (5-fold stratifié), évaluation ROC-AUC/F1/Recall, sérialisation joblib pour déploiement — AUC simulé 0,88.
-
----
-
-## 14. VERSION ENTRETIEN
-
-"J'ai construit un pipeline ML de bout en bout pour un problème de classification. Le point central était la prévention du data leakage : si on normalise les données avant de séparer train/test, on contamine le test avec l'information du train. La solution est d'encapsuler tout dans un Pipeline sklearn — le .fit() calcule les statistiques uniquement sur le train, et le .predict() les applique sans recalculer. J'ai utilisé un ColumnTransformer pour appliquer différentes transformations selon le type de colonne : StandardScaler pour le numérique, OneHotEncoder pour les catégories sans ordre, OrdinalEncoder pour l'éducation qui a un ordre naturel. L'optimisation des hyperparamètres s'est faite par GridSearchCV avec validation croisée stratifiée à 5 plis. Pour le déploiement, j'ai sérialisé le pipeline complet avec joblib — en production, il suffit de charger le fichier et d'appeler predict."
-
----
-
-## 15. POST LINKEDIN
-
-**En Machine Learning, construire un modèle est la partie facile.**
-
-La vraie difficulté : construire un pipeline reproductible qui ne fuit pas.
-
-J'ai documenté un cas complet sur ce sujet : pipeline sklearn pour prédiction de souscription bancaire.
-
-Ce que beaucoup font (et qui est une erreur critique) : normaliser les données AVANT de les séparer en train/test. Résultat : le test set a influencé le preprocessing. Les métriques sont optimistes. Le modèle ne se comportera pas comme prévu en production.
-
-La solution ? Encapsuler preprocessing + modèle dans un Pipeline sklearn. Le fit() s'applique uniquement sur le train. Le predict() réutilise les paramètres appris — sans fuite.
-
-Structure : données simulées → ColumnTransformer → GridSearchCV → sérialisation joblib.
-
-`#MachineLearning` `#sklearn` `#DataScience` `#MLOps` `#Python` `#BestPractices`
-
----
-
-## 16. QUESTIONS D'ENTRETIEN
-
-**Q : Expliquez le data leakage avec un exemple.**
-> Si je calcule la moyenne du salaire sur tout le dataset pour normaliser, et que je sépare ensuite en train/test, le test set a influencé le preprocessing. En production, je n'ai pas la moyenne du test — donc mon modèle aura des performances différentes. La solution : fit uniquement sur le train, transform sur train et test.
-
-**Q : Quelle différence entre fit(), transform() et fit_transform() ?**
-> fit() apprend les paramètres (moyenne, écart-type, etc.) mais ne transforme pas. transform() applique la transformation avec des paramètres déjà appris. fit_transform() fait les deux en une fois. Règle : fit_transform() sur le train, transform() uniquement sur le test/production.
-
-**Q : Comment GridSearchCV gère-t-il la cross-validation ?**
-> Il divise le training set en K plis. Pour chaque combinaison d'hyperparamètres, il entraîne K fois (K-1 plis train, 1 pli validation) et moyenne les scores. La combinaison avec le meilleur score moyen est sélectionnée. Avec refit=True, il ré-entraîne ensuite sur tout le training set avec ces meilleurs paramètres.
-
----
-
 ## 17. COMPÉTENCES DÉMONTRÉES
 
 | Compétence | Preuve | Valeur |
@@ -517,4 +440,22 @@ Structure : données simulées → ColumnTransformer → GridSearchCV → séria
 
 ---
 
-*Fin du document — Emmanuel TSAGUE — CAS 9 — Pipeline sklearn Production*
+*Fin du document — TSAGUE EMMANUEL — CAS 9 — Pipeline sklearn Production*
+---
+
+## Contact & Liens
+
+**TSAGUE EMMANUEL** - Data Scientist
+
+| | |
+|---|---|
+| Email | [emmatsague@yahoo.fr](mailto:emmatsague@yahoo.fr) |
+| GitHub | [github.com/TSAGUE25](https://github.com/TSAGUE25) |
+| Formation | Datascientest 2024 |
+| Experience | EDF MAD EDVANCE |
+| Domaines | Machine Learning - Data Analysis - Energie |
+
+---
+
+> Toutes les donnees de ce depot sont simulees et anonymisees.  
+> Aucune donnee reelle ou confidentielle n'est presente.
